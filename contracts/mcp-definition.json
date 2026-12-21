@@ -1,0 +1,168 @@
+{
+  "documentStandard" : "FORGESPHERE_MCP_DEFINITION",
+  "documentVersion" : "1.0",
+  "name" : "weather-forecast",
+  "displayName" : "Weather Forecast",
+  "description" : "Real-time weather, multi-day forecast, and elevation lookup for any location, backed by the free public Open-Meteo API (no API key required).",
+  "version" : "1.0.0",
+  "targetProtocolVersion" : "2026-07-28",
+  "transport" : "STREAMABLE_HTTP",
+  "capabilities" : {
+    "tools" : { },
+    "resources" : { },
+    "prompts" : { }
+  },
+  "security" : {
+    "type" : "NONE"
+  },
+  "tools" : [ {
+    "name" : "get_weather_forecast",
+    "description" : "Get current and daily weather for a location",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "latitude" : {
+          "type" : "number",
+          "description" : "Latitude in decimal degrees, e.g. 28.65 for Delhi."
+        },
+        "longitude" : {
+          "type" : "number",
+          "description" : "Longitude in decimal degrees, e.g. 77.23 for Delhi."
+        },
+        "current_weather" : {
+          "type" : "boolean",
+          "default" : true,
+          "description" : "Include the current_weather block (temperature, wind speed, weather code)."
+        },
+        "daily" : {
+          "type" : "string",
+          "default" : "temperature_2m_max,temperature_2m_min,precipitation_sum",
+          "description" : "Comma-separated list of daily variables to include in the forecast."
+        },
+        "forecast_days" : {
+          "type" : "integer",
+          "default" : 5,
+          "minimum" : 1,
+          "maximum" : 16,
+          "description" : "Number of days to include in the daily forecast."
+        }
+      },
+      "required" : [ "latitude", "longitude" ]
+    },
+    "bindingType" : "HTTP",
+    "http" : {
+      "method" : "GET",
+      "path" : "/forecast",
+      "pathParams" : [ ],
+      "query" : [ {
+        "arg" : "latitude",
+        "name" : "latitude"
+      }, {
+        "arg" : "longitude",
+        "name" : "longitude"
+      }, {
+        "arg" : "current_weather",
+        "name" : "current_weather"
+      }, {
+        "arg" : "daily",
+        "name" : "daily"
+      }, {
+        "arg" : "forecast_days",
+        "name" : "forecast_days"
+      } ],
+      "headers" : [ ],
+      "bodyArg" : ""
+    },
+    "binding" : {
+      "type" : "HTTP",
+      "method" : "GET",
+      "path" : "/forecast",
+      "pathParameters" : [ ],
+      "queryParameters" : [ {
+        "argument" : "latitude",
+        "name" : "latitude"
+      }, {
+        "argument" : "longitude",
+        "name" : "longitude"
+      }, {
+        "argument" : "current_weather",
+        "name" : "current_weather"
+      }, {
+        "argument" : "daily",
+        "name" : "daily"
+      }, {
+        "argument" : "forecast_days",
+        "name" : "forecast_days"
+      } ],
+      "headers" : [ ],
+      "bodyArgument" : ""
+    }
+  }, {
+    "name" : "get_elevation",
+    "description" : "Get the ground elevation at a location",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "latitude" : {
+          "type" : "number"
+        },
+        "longitude" : {
+          "type" : "number"
+        }
+      },
+      "required" : [ "latitude", "longitude" ]
+    },
+    "bindingType" : "HTTP",
+    "http" : {
+      "method" : "GET",
+      "path" : "/elevation",
+      "pathParams" : [ ],
+      "query" : [ {
+        "arg" : "latitude",
+        "name" : "latitude"
+      }, {
+        "arg" : "longitude",
+        "name" : "longitude"
+      } ],
+      "headers" : [ ],
+      "bodyArg" : ""
+    },
+    "binding" : {
+      "type" : "HTTP",
+      "method" : "GET",
+      "path" : "/elevation",
+      "pathParameters" : [ ],
+      "queryParameters" : [ {
+        "argument" : "latitude",
+        "name" : "latitude"
+      }, {
+        "argument" : "longitude",
+        "name" : "longitude"
+      } ],
+      "headers" : [ ],
+      "bodyArgument" : ""
+    }
+  } ],
+  "resources" : [ ],
+  "prompts" : [ ],
+  "runtimePolicy" : {
+    "logging" : true,
+    "metrics" : false,
+    "tracing" : false,
+    "retries" : false,
+    "circuitBreaker" : false
+  },
+  "upstream" : {
+    "baseUrl" : "https://api.open-meteo.com/v1",
+    "contract" : {
+      "name" : "weather-forecast-openapi.yaml",
+      "operations" : [ {
+        "method" : "GET",
+        "path" : "/forecast"
+      }, {
+        "method" : "GET",
+        "path" : "/elevation"
+      } ]
+    }
+  }
+}

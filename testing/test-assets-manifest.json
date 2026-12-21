@@ -1,0 +1,37 @@
+{
+  "manifestVersion" : "1.0",
+  "targetProtocolVersion" : "2026-07-28",
+  "transport" : "STREAMABLE_HTTP",
+  "authentication" : "NONE",
+  "toolCount" : 2,
+  "bindingCoverage" : {
+    "HTTP" : 2
+  },
+  "generatedTests" : {
+    "unit" : true,
+    "protocol" : true,
+    "collection" : true
+  },
+  "testCategories" : [ "POSITIVE", "NEGATIVE" ],
+  "contractCoverage" : {
+    "contract" : {
+      "name" : "weather-forecast-openapi.yaml",
+      "operations" : 2
+    },
+    "tools" : [ {
+      "name" : "get_weather_forecast",
+      "binding" : "HTTP",
+      "operation" : "GET /forecast",
+      "coveredByContract" : true
+    }, {
+      "name" : "get_elevation",
+      "binding" : "HTTP",
+      "operation" : "GET /elevation",
+      "coveredByContract" : true
+    } ],
+    "resources" : [ ]
+  },
+  "readinessChecks" : [ "SERVER_STARTUP", "MCP_INITIALIZE_OR_STATELESS_DISCOVERY", "TOOLS_LIST", "TOOL_EXECUTION", "TRANSPORT_CONFORMANCE", "AUTHENTICATION_ENFORCEMENT", "SECRET_REFERENCE_RESOLUTION", "OBSERVABILITY_EXPORT" ],
+  "executionOwner" : "API Development testing stage",
+  "note" : "This manifest describes generated assets. Runtime readiness and coverage results are recorded by the lifecycle testing service after generation or deployment."
+}

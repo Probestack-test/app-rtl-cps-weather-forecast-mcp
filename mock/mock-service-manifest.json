@@ -1,0 +1,32 @@
+{
+  "manifestVersion" : "1.0",
+  "resourceId" : "6b291ec54fce806037bb9bd2",
+  "artifactId" : "weather-forecast",
+  "targetProtocolVersion" : "2026-07-28",
+  "expectedCapabilities" : {
+    "tools" : 2,
+    "resources" : 0,
+    "prompts" : 0
+  },
+  "contractCoverage" : {
+    "contract" : {
+      "name" : "weather-forecast-openapi.yaml",
+      "operations" : 2
+    },
+    "tools" : [ {
+      "name" : "get_weather_forecast",
+      "binding" : "HTTP",
+      "operation" : "GET /forecast",
+      "coveredByContract" : true
+    }, {
+      "name" : "get_elevation",
+      "binding" : "HTTP",
+      "operation" : "GET /elevation",
+      "coveredByContract" : true
+    } ],
+    "resources" : [ ]
+  },
+  "mockEndpointPattern" : "{mockServiceBaseUrl}/v1/api/{mocks|private-mocks}/{mockUrl}/mcp",
+  "mockServiceOwner" : "Mock Service lifecycle stage (fsp-api-mock-svc)",
+  "note" : "This manifest only declares what the mock should expose once generated from this resource's design -- the mock server itself is generated, stored and run entirely by fsp-api-mock-svc, not by this bundle. It is not embedded here and has no file in this bundle; this manifest exists so the expected tool/resource/prompt counts can be checked against the mock actually generated for this resource."
+}

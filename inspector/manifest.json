@@ -1,0 +1,81 @@
+{
+  "manifestVersion" : 1,
+  "server" : {
+    "name" : "weather-forecast",
+    "title" : "Weather Forecast",
+    "version" : "1.0.0",
+    "description" : "Real-time weather, multi-day forecast, and elevation lookup for any location, backed by the free public Open-Meteo API (no API key required)."
+  },
+  "mcp" : {
+    "path" : "/mcp",
+    "transport" : "streamable-http",
+    "protocolVersion" : "2026-07-28"
+  },
+  "auth" : {
+    "type" : "none"
+  },
+  "health" : "/health",
+  "tools" : [ {
+    "name" : "get_weather_forecast",
+    "description" : "Get current and daily weather for a location",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "latitude" : {
+          "type" : "number",
+          "description" : "Latitude in decimal degrees, e.g. 28.65 for Delhi."
+        },
+        "longitude" : {
+          "type" : "number",
+          "description" : "Longitude in decimal degrees, e.g. 77.23 for Delhi."
+        },
+        "current_weather" : {
+          "type" : "boolean",
+          "default" : true,
+          "description" : "Include the current_weather block (temperature, wind speed, weather code)."
+        },
+        "daily" : {
+          "type" : "string",
+          "default" : "temperature_2m_max,temperature_2m_min,precipitation_sum",
+          "description" : "Comma-separated list of daily variables to include in the forecast."
+        },
+        "forecast_days" : {
+          "type" : "integer",
+          "default" : 5,
+          "minimum" : 1,
+          "maximum" : 16,
+          "description" : "Number of days to include in the daily forecast."
+        }
+      },
+      "required" : [ "latitude", "longitude" ]
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "idempotentHint" : true,
+      "openWorldHint" : true
+    }
+  }, {
+    "name" : "get_elevation",
+    "description" : "Get the ground elevation at a location",
+    "inputSchema" : {
+      "type" : "object",
+      "properties" : {
+        "latitude" : {
+          "type" : "number"
+        },
+        "longitude" : {
+          "type" : "number"
+        }
+      },
+      "required" : [ "latitude", "longitude" ]
+    },
+    "annotations" : {
+      "readOnlyHint" : true,
+      "idempotentHint" : true,
+      "openWorldHint" : true
+    }
+  } ],
+  "resources" : [ ],
+  "resourceTemplates" : [ ],
+  "prompts" : [ ]
+}

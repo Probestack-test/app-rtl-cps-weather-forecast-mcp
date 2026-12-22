@@ -4,6 +4,7 @@ import { createMcpHandler } from '@modelcontextprotocol/server';
 import { toNodeHandler } from '@modelcontextprotocol/node';
 import { createServer } from './server.js';
 import { registry, httpRequests, httpRequestDuration } from './telemetry.js';
+import { inspectorResponse, sameOrigin } from './inspector.js';
 
 
 // A client of an earlier revision (the initialize handshake) is served statelessly by the same factory,
@@ -52,7 +53,8 @@ function mismatchedHeader(req: IncomingMessage, body: unknown): string | undefin
 }
 const server = createHttpServer(async (req, res) => {
   const host = req.headers.host ?? ''; const origin = req.headers.origin;
-  if (allowedHosts.size === 0 || !allowedHosts.has(host) || (origin && !allowedOrigins.has(origin))) { res.writeHead(403).end(); return; }
+  if (allowedHosts.size === 0 || !allowedHosts.has(host) || (origin && !allowedOrigins.has(origin) && !sameOrigin(origin, host))) { res.writeHead(403).end(); return; }
+  if (inspectorResponse(req, res, '/mcp')) return;
   
   if (true && req.method === 'GET' && (req.url === '/health' || req.url === '/ready')) { res.writeHead(200, {'content-type':'application/json'}).end('{"status":"UP"}'); return; }
   if (true && req.method === 'GET' && req.url === '/metrics') { res.writeHead(200, {'content-type': registry.contentType}).end(await registry.metrics()); return; }

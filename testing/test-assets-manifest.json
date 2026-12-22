@@ -8,9 +8,9 @@
     "HTTP" : 2
   },
   "generatedTests" : {
-    "unit" : true,
     "protocol" : true,
-    "collection" : true
+    "collection" : true,
+    "unit" : true
   },
   "testCategories" : [ "POSITIVE", "NEGATIVE" ],
   "contractCoverage" : {
